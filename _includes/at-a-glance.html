@@ -1,0 +1,13 @@
+{%- assign start = site.summit_start | date: "%s" | plus: 0 -%}
+{%- assign now = site.time | date: "%s" | plus: 0 -%}
+{%- assign days = start | minus: now | divided_by: 86400 -%}
+<section class="glance" aria-label="At a glance">
+  <div class="wrap">
+    <dl class="glance-grid">
+      <div><dt>When</dt><dd>{{ site.dates_display }}{% if days > 0 %}<span class="sub">{{ days }} days to go</span>{% endif %}</dd></div>
+      <div><dt>Where</dt><dd>{{ site.location_display }}<span class="sub">8 Centenary Square, Birmingham B1 2EA</span></dd></div>
+      <div><dt>Format</dt><dd>{{ site.format_display }}<span class="sub">Includes a dedicated early career day</span></dd></div>
+      <div><dt>Cost</dt><dd>{{ site.price_display }}<span class="sub">Travel and accommodation not covered · <a href="{{ '/attending/' | relative_url }}">Details</a></span></dd></div>
+    </dl>
+  </div>
+</section>

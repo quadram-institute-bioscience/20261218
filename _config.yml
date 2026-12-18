@@ -1,0 +1,50 @@
+# ------------------------------------------------------------------
+# UKRI One Health AMR Summit 2027 — site settings
+# Most day-to-day changes happen here or in the _data/ folder.
+# After editing this file, restart `bundle exec jekyll serve`.
+# ------------------------------------------------------------------
+
+title: "One Health AMR Summit 2027"
+headline: "Help shape the UKRI One Health AMR Summit"
+description: >-
+  A three-day summit asking what we have learned about antimicrobial resistance,
+  where the most important challenges remain, and which actions should be
+  prioritised next — across people, animals, plants and the environment.
+organiser: "UK Research and Innovation (UKRI)"
+
+# Event facts shown in the hero and the "At a glance" panel
+dates_display: "5–7 October 2027"
+summit_start: "2027-10-05"          # used for the countdown (YYYY-MM-DD)
+location_display: "ICC Birmingham"
+venue_address: "The ICC Birmingham, 8 Centenary Square, Birmingham, B1 2EA"
+format_display: "Three days, in Birmingham"
+price_display: "Free to attend"
+
+# ---- CURRENT PHASE ------------------------------------------------
+# One of: listen | plan | summit | follow
+# This switches the main button, the phase tracker and the status line.
+phase: listen
+
+# Optional one-line banner at the very top. Leave empty ("") to hide.
+notice: "Invitations, registration details and the full programme will follow later."
+
+# External links. Replace "#" with the real address when available.
+links:
+  expression_of_interest: "#"      # the Citizen Space form
+  registration: "#"
+  privacy_notice: "https://www.ukri.org/privacy-notice/"
+
+contact_email: "bfh@bbsrc.ukri.org"
+
+# ---- Technical settings (rarely changed) --------------------------
+url: "https://quadram-institute-bioscience.github.io"
+baseurl: "/20261218"
+permalink: /news/:year/:title/
+markdown: kramdown
+timezone: Europe/London
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github

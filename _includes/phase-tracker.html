@@ -1,0 +1,17 @@
+{%- assign current = site.data.phases | where: "id", site.phase | first -%}
+<div class="phase">
+  <p class="phase-status"><span class="dot" aria-hidden="true"></span><strong>Now:</strong> {{ current.status }}</p>
+  <ol class="phase-steps" aria-label="Summit timeline">
+    {%- assign reached = true -%}
+    {%- for p in site.data.phases -%}
+    {%- if p.id == site.phase -%}
+    <li class="is-current" aria-current="step"><span class="step-name">{{ p.name }}</span><span class="step-when">{{ p.when }}</span></li>
+    {%- assign reached = false -%}
+    {%- elsif reached -%}
+    <li class="is-done"><span class="step-name">{{ p.name }}</span><span class="step-when">{{ p.when }}</span></li>
+    {%- else -%}
+    <li><span class="step-name">{{ p.name }}</span><span class="step-when">{{ p.when }}</span></li>
+    {%- endif -%}
+    {%- endfor -%}
+  </ol>
+</div>

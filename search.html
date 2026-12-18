@@ -1,0 +1,32 @@
+---
+layout: page
+title: Search
+permalink: /search/
+search: false
+lead: "Search every page, news post and key date on this site."
+---
+<form class="search-page" role="search" action="{{ '/search/' | relative_url }}" method="get">
+  <label for="search-page-input">What are you looking for?</label>
+  <div class="search-row">
+    <input type="search" id="search-page-input" name="q" autocomplete="off" placeholder="e.g. deadline, cost, early career, travel">
+    <button type="submit" class="btn btn-primary">Search</button>
+  </div>
+</form>
+
+<p class="search-suggest" id="search-suggest">Popular searches:
+  <a href="?q=deadline">deadline</a>
+  <a href="?q=cost">cost</a>
+  <a href="?q=registration">registration</a>
+  <a href="?q=early+career">early career</a>
+  <a href="?q=travel">travel</a>
+  <a href="?q=privacy">privacy</a>
+</p>
+
+<p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+<ol id="search-results" class="search-results"></ol>
+
+<noscript>
+  <p>Search needs JavaScript turned on. You can also browse the <a href="{{ '/faq/' | relative_url }}">FAQs</a>, the <a href="{{ '/key-dates/' | relative_url }}">key dates</a> or email <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.</p>
+</noscript>
+
+<script src="{{ '/assets/js/search.js' | relative_url }}" data-index="{{ '/search.json' | relative_url }}" defer></script>

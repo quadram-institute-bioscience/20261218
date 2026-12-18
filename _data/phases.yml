@@ -1,0 +1,38 @@
+# The four phases of the summit year.
+# Set the current one with `phase:` in _config.yml.
+
+- id: listen
+  name: Shape
+  when: "Until 2 Apr 2027"
+  status: "Expressions of interest are open until 4pm (UK time) on Friday 2 April 2027."
+  cta_label: "Express your interest"
+  cta_url: "/get-involved/"
+  secondary_label: "About the summit"
+  secondary_url: "/about/"
+
+- id: plan
+  name: Plan
+  when: "Apr – Sep 2027"
+  status: "Invitations, registration details and the programme are being shared."
+  cta_label: "Attending the summit"
+  cta_url: "/attending/"
+  secondary_label: "See the programme"
+  secondary_url: "/programme/"
+
+- id: summit
+  name: Summit
+  when: "5–7 Oct 2027"
+  status: "The summit is taking place at the ICC Birmingham."
+  cta_label: "Today's programme"
+  cta_url: "/programme/"
+  secondary_label: "Getting there"
+  secondary_url: "/getting-there/"
+
+- id: follow
+  name: Follow through
+  when: "From Oct 2027"
+  status: "Read the summit's recommendations and how they are being taken forward."
+  cta_label: "Read the outcomes"
+  cta_url: "/outputs/"
+  secondary_label: "Latest news"
+  secondary_url: "/news/"

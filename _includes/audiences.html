@@ -1,0 +1,5 @@
+<ul class="audiences">
+  {%- for a in site.data.audiences %}
+  <li>{% if a.url %}<a href="{{ a.url | relative_url }}">{% else %}<div class="aud">{% endif %}<strong>{{ a.name }}</strong><span>{{ a.action }}</span>{% if a.url %}</a>{% else %}</div>{% endif %}</li>
+  {%- endfor %}
+</ul>

@@ -1,0 +1,19 @@
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+<ul class="cards cards-auto">
+  {%- for item in site.data.open_now -%}
+  {%- if item.closes == "" or item.closes >= today %}
+  {%- if item.url %}{% assign href = item.url %}{% else %}{% assign href = site.links[item.link] %}{% endif %}
+  <li class="card">
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.summary }}</p>
+    <dl class="meta">
+      <div><dt>Closes</dt><dd>{% if item.closes == "" %}Open all year{% else %}<strong>{{ item.closes | date: "%A %-d %B %Y" }}{% if item.closes_time %}, {{ item.closes_time }}{% endif %}</strong>{% endif %}</dd></div>
+      {%- if item.time %}<div><dt>Time</dt><dd>{{ item.time }}</dd></div>{% endif %}
+      <div><dt>For</dt><dd>{{ item.audience }}</dd></div>
+    </dl>
+    {%- if item.note %}<p class="card-note">{{ item.note }}</p>{% endif %}
+    <a class="card-link" href="{{ href }}">{{ item.label }} <span aria-hidden="true">→</span></a>
+  </li>
+  {%- endif -%}
+  {%- endfor %}
+</ul>

@@ -1,0 +1,21 @@
+# "What you can do now" cards on the home page and the Get involved page.
+# Cards disappear automatically after their `closes` date
+# (the site rebuilds daily — see README). Leave `closes` empty for ongoing items.
+# Dates must be in quotes, written as "YYYY-MM-DD".
+# Use `link:` for a name from `links:` in _config.yml, or `url:` for any address.
+
+- title: "Express your interest"
+  summary: "Tell us which AMR issues matter most, what evidence or initiatives should feed in, and whether you'd like to be involved."
+  audience: "Anyone with an interest in AMR"
+  closes: "2027-04-02"
+  closes_time: "4pm UK time"
+  note: "This is not a registration. You can contribute without attending."
+  link: expression_of_interest
+  label: "Go to the form"
+
+- title: "Ask the organisers"
+  summary: "Questions about the summit or the form? Email the organising team."
+  audience: "Everyone"
+  closes: ""
+  url: "mailto:bfh@bbsrc.ukri.org"
+  label: "Email bfh@bbsrc.ukri.org"

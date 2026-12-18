@@ -1,0 +1,15 @@
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign shown = 0 -%}
+<ol class="dates">
+  {%- for d in site.data.key_dates -%}
+  {%- if d.date == "" or d.date >= today -%}
+  {%- if shown < 5 -%}
+  {%- assign shown = shown | plus: 1 %}
+  <li>
+    <time{% if d.date != "" %} datetime="{{ d.date }}"{% endif %}>{% if d.display %}{{ d.display }}{% else %}{{ d.date | date: "%-d %b %Y" }}{% endif %}</time>
+    <span>{% if d.url %}<a href="{{ d.url | relative_url }}">{{ d.title }}</a>{% else %}{{ d.title }}{% endif %}</span>
+  </li>
+  {%- endif -%}
+  {%- endif -%}
+  {%- endfor %}
+</ol>

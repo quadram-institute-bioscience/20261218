@@ -1,0 +1,22 @@
+<header class="site-header">
+  <div class="wrap header-top">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><strong>{{ site.title }}</strong><span>{{ site.organiser }}</span></span>
+    </a>
+    <form class="site-search" role="search" action="{{ '/search/' | relative_url }}" method="get">
+      <label class="sr-only" for="site-search-input">Search this site</label>
+      <input type="search" id="site-search-input" name="q" placeholder="Search this site" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  <div class="wrap">
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        {%- for item in site.data.navigation.main %}
+        <li><a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

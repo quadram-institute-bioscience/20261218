@@ -1,0 +1,75 @@
+---
+layout: default
+---
+{%- assign phase = site.data.phases | where: "id", site.phase | first %}
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ site.dates_display }} · {{ site.location_display }} · Organised by UKRI</p>
+    <h1>{{ site.headline }}</h1>
+    <p class="lead">{{ site.description }}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ phase.cta_url | relative_url }}">{{ phase.cta_label }}</a>
+      <a class="btn btn-secondary" href="{{ phase.secondary_url | relative_url }}">{{ phase.secondary_label }}</a>
+    </div>
+    {% include phase-tracker.html %}
+  </div>
+</section>
+
+{% include at-a-glance.html %}
+
+<section class="section" id="open-now" aria-labelledby="open-now-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="open-now-title">What you can do now</h2>
+      <a class="more" href="{{ '/get-involved/' | relative_url }}">How to get involved <span aria-hidden="true">→</span></a>
+    </div>
+    {% include open-now.html %}
+  </div>
+</section>
+
+<section class="section section-tint" id="cost" aria-labelledby="cost-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="cost-title">Cost and access</h2>
+      <a class="more" href="{{ '/attending/' | relative_url }}">Attending the summit <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="cards cards-3 facts">
+      <li class="card"><span class="label">Attendance</span><p class="price">Free</p><p>There is no fee to attend the summit.</p></li>
+      <li class="card"><span class="label">Travel and accommodation</span><p class="price">Your own cost</p><p>Attendees are responsible for their own travel and accommodation.</p></li>
+      <li class="card"><span class="label">Registration</span><p class="price">To follow</p><p>Invitations, registration details and access arrangements will be shared later.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="who-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="who-title">Whose views we want</h2></div>
+    <p class="section-intro">Anyone with an interest in AMR can take part. We especially welcome these perspectives:</p>
+    {% include audiences.html %}
+  </div>
+</section>
+
+<section class="section section-tint" aria-labelledby="formats-title">
+  <div class="wrap two-col">
+    <div>
+      <h2 id="formats-title">Three days, three ways of working</h2>
+      <div class="prose">{{ content }}</div>
+    </div>
+    {% include formats.html %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="dates-title">
+  <div class="wrap two-col">
+    <div>
+      <div class="section-head"><h2 id="dates-title">Key dates</h2></div>
+      {% include key-dates-upcoming.html %}
+      <p><a class="more" href="{{ '/key-dates/' | relative_url }}">All key dates <span aria-hidden="true">→</span></a></p>
+    </div>
+    <div>
+      <div class="section-head"><h2>Latest news</h2></div>
+      {% include news-list.html %}
+      <p><a class="more" href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>

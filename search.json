@@ -1,0 +1,45 @@
+---
+layout: null
+permalink: /search.json
+search: false
+---
+{%- comment -%}
+  Search index, rebuilt by Jekyll every time the site builds.
+  It contains every page and news post (unless the page has `search: false`
+  in its front matter) plus the key dates. Liquid tags are stripped out of the
+  page text so only what readers see is indexed.
+{%- endcomment -%}
+{%- assign tag_open = "{" | append: "%" -%}
+{%- assign tag_close = "%" | append: "}" -%}
+{%- assign out_open = "{" | append: "{" -%}
+{%- assign out_close = "}" | append: "}" -%}
+{%- assign email_tag = out_open | append: " site.contact_email " | append: out_close -%}
+{%- assign docs = site.pages | concat: site.posts -%}
+{%- assign first = true -%}
+[
+{%- for p in docs -%}
+{%- if p.title and p.search != false -%}
+{%- assign src = p.content | replace: email_tag, site.contact_email -%}
+{%- capture no_tags -%}{%- assign chunks = src | split: tag_open -%}{%- for c in chunks -%}{%- if forloop.first -%}{{ c }}{%- else -%}{%- assign bits = c | split: tag_close -%}{%- if bits.size > 1 -%}{{ bits | last }}{%- endif -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- capture clean -%}{%- assign chunks = no_tags | split: out_open -%}{%- for c in chunks -%}{%- if forloop.first -%}{{ c }}{%- else -%}{%- assign bits = c | split: out_close -%}{%- if bits.size > 1 -%}{{ bits | last }}{%- endif -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- unless first %},{% endunless %}
+  {
+    "title": {{ p.title | jsonify }},
+    "url": {{ p.url | relative_url | jsonify }},
+    "type": {% if p.date and p.collection == "posts" %}"News"{% else %}"Page"{% endif %},
+    "description": {{ p.description | default: p.lead | default: "" | jsonify }},
+    "content": {{ clean | markdownify | strip_html | normalize_whitespace | jsonify }}
+  }
+{%- assign first = false -%}
+{%- endif -%}
+{%- endfor -%}
+{%- for d in site.data.key_dates %},
+  {
+    "title": {{ d.title | jsonify }},
+    "url": {{ "/key-dates/" | relative_url | jsonify }},
+    "type": "Key date",
+    "description": {% if d.display %}{{ d.display | jsonify }}{% else %}{{ d.date | date: "%-d %B %Y" | jsonify }}{% endif %},
+    "content": {{ d.title | append: " " | append: d.display | jsonify }}
+  }
+{%- endfor %}
+]

@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-title">{{ site.title }}</p>
+      <p>{{ site.dates_display }}<br>{{ site.venue_address }}</p>
+      <p>Organised by {{ site.organiser }}.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        {%- for item in site.data.navigation.main %}
+        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <nav aria-label="More">
+      <ul>
+        {%- for item in site.data.navigation.footer %}
+        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {%- endfor %}
+        <li><a href="{{ site.links.privacy_notice }}">UKRI privacy notice</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer-title">Questions?</p>
+      <p>Email the organising team. We'll do our best to help.</p>
+      <p><a class="btn btn-secondary btn-small" href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
+    </div>
+  </div>
+</footer>

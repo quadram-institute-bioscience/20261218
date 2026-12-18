@@ -1,0 +1,29 @@
+# Every deadline and milestone, in date order.
+# `date` must be in quotes as "YYYY-MM-DD". Use `display` to show a range or time.
+# For milestones without a date yet, use date: "" and display: "To be confirmed".
+# Past dates are shown as "Done" automatically.
+
+- date: "2027-04-02"
+  display: "2 Apr 2027, 4pm"
+  title: "Expressions of interest close"
+  url: "/get-involved/"
+
+- date: ""
+  display: "To be confirmed"
+  title: "Invitations and registration details shared"
+  url: "/attending/"
+
+- date: ""
+  display: "To be confirmed"
+  title: "Programme published"
+  url: "/programme/"
+
+- date: "2027-10-05"
+  display: "5–7 Oct 2027"
+  title: "The summit, ICC Birmingham"
+  url: "/programme/"
+
+- date: ""
+  display: "After the summit"
+  title: "Recommendations published"
+  url: "/outputs/"
